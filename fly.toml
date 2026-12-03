@@ -1,38 +1,34 @@
-# Fly.io deployment configuration for MIET Seating System
-# Docs: https://fly.io/docs/reference/configuration/
+# fly.toml app configuration file generated for find-my-seat-oppfog on 2026-12-03T08:28:07Z
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
 
-app = "miet-seating"
-primary_region = "sin"  # Singapore - change to your nearest region
-# Available regions: https://fly.io/docs/reference/regions/
+app = 'find-my-seat-oppfog'
+primary_region = 'syd'
 
 [build]
-  [build.args]
-    NODE_ENV = "production"
-
 [env]
-  PORT = "8080"
-  NODE_ENV = "production"
-  HOST = "0.0.0.0"
+  HOST = '0.0.0.0'
+  NODE_ENV = 'production'
+  PORT = '8080'
+
+[[mounts]]
+  source = 'miet_data'
+  destination = '/data'
 
 [http_service]
   internal_port = 8080
   force_https = true
-  auto_stop_machines = false
+  auto_stop_machines = 'off'
   auto_start_machines = true
   min_machines_running = 1
-  
+
   [http_service.concurrency]
-    type = "connections"
+    type = 'connections'
     hard_limit = 100
     soft_limit = 80
 
 [[vm]]
-  cpu_kind = "shared"
+  cpu_kind = 'shared'
   cpus = 1
   memory_mb = 256
-
-# Persistent storage for SQLite database
-# Create with: flyctl volumes create miet_data --size 1
-[[mounts]]
-  source = "miet_data"
-  destination = "/data"
