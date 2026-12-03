@@ -1,0 +1,31 @@
+[Unit]
+Description=MIET Seating Arrangement System
+After=network.target
+
+[Service]
+Type=simple
+User=miet
+WorkingDirectory=/opt/miet-seating/backend
+ExecStart=/usr/bin/node server.js
+Restart=on-failure
+RestartSec=5
+
+# Environment variables - CHANGE THESE BEFORE DEPLOYMENT
+Environment=NODE_ENV=production
+Environment=JWT_SECRET=CHANGE_THIS_TO_A_RANDOM_64_CHAR_HEX_STRING
+Environment=ADMIN_USERNAME=admin
+Environment=ADMIN_INITIAL_PASSWORD=CHANGE_THIS_TO_A_STRONG_PASSWORD
+Environment=PUBLIC_SEAT_LOOKUP_ENABLED=true
+Environment=HOST=127.0.0.1
+Environment=PORT=3000
+
+# Security hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/miet-seating/backend
+ProtectHome=true
+RestrictAddressFamilies=AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

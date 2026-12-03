@@ -49,6 +49,18 @@ A full-stack web application for managing and looking up exam seating arrangemen
 
 ---
 
+## Deployment
+
+Deploy this app for free on Railway or Fly.io:
+
+**🚀 Quick Start:** Follow [QUICKSTART.md](QUICKSTART.md) for 10-minute Railway/Fly.io deployment
+
+**📖 Full Guide:** See [DEPLOY.md](DEPLOY.md) for detailed deployment options including VPS setup
+
+**🔒 Security:** Review [SECURITY.md](SECURITY.md) for security best practices
+
+---
+
 ## Quick Start (Windows)
 
 ### Option 1: Configure credentials, then run `start.bat`

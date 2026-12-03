@@ -52,10 +52,10 @@ router.delete('/exams/:id', verifyToken, (req, res) => {
 // Get seating data for an exam (with pagination)
 router.get('/exams/:id/seats', verifyToken, (req, res) => {
   const { id } = req.params;
-  const page = parseInt(req.query.page) || 1;
-  const limit = parseInt(req.query.limit) || 50;
+  const page = Math.max(1, parseInt(req.query.page) || 1);
+  const limit = Math.min(200, Math.max(1, parseInt(req.query.limit) || 50));
   const offset = (page - 1) * limit;
-  const search = req.query.search || '';
+  const search = typeof req.query.search === 'string' ? req.query.search.slice(0, 100) : '';
 
   const db = getDb();
 

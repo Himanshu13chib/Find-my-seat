@@ -7,6 +7,9 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const HOST = process.env.HOST || '127.0.0.1';
 
+// Trust first proxy (Nginx)
+app.set('trust proxy', 1);
+
 // Security headers. Inline styles are used by the existing admin UI; scripts stay same-origin only.
 app.use(helmet({
   contentSecurityPolicy: {
@@ -69,8 +72,11 @@ app.use((err, req, res, next) => {
   res.status(status).json({ error: status === 500 ? 'Internal server error.' : err.message });
 });
 
-app.listen(PORT, HOST, () => {
+const server = app.listen(PORT, HOST, () => {
   console.log(`MIET Seating Server running at http://${HOST}:${PORT}`);
   console.log(`Student Portal: http://${HOST}:${PORT}`);
   console.log(`Admin Portal:   http://${HOST}:${PORT}/admin`);
 });
+
+// Close idle connections after 30 seconds to prevent slow-client attacks
+server.setTimeout(30000);

@@ -1,7 +1,8 @@
 const Database = require('better-sqlite3');
 const path = require('path');
 
-const DB_PATH = path.join(__dirname, 'miet_seating.db');
+// Support Fly.io volume mount or local path
+const DB_PATH = process.env.DB_PATH || path.join(__dirname, 'miet_seating.db');
 
 let db;
 
@@ -9,6 +10,7 @@ function getDb() {
   if (!db) {
     db = new Database(DB_PATH);
     db.pragma('journal_mode = WAL');
+    db.pragma('wal_autocheckpoint = 1000');  // checkpoint every 1000 pages
     initializeSchema();
   }
   return db;
@@ -50,6 +52,7 @@ function initializeSchema() {
 
     CREATE INDEX IF NOT EXISTS idx_seating_roll ON seating(roll_number);
     CREATE INDEX IF NOT EXISTS idx_seating_exam ON seating(exam_id);
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_seating_unique ON seating(exam_id, roll_number);
   `);
 
   const adminColumns = db.prepare('PRAGMA table_info(admins)').all();

@@ -1,0 +1,39 @@
+# Git
+.git
+.gitignore
+
+# Node
+node_modules
+npm-debug.log*
+
+# Database (should be in mounted volume, not in image)
+backend/miet_seating.db
+backend/miet_seating.db-shm
+backend/miet_seating.db-wal
+
+# Uploads (should be in mounted volume if persistent)
+backend/uploads/*
+
+# Config files for other environments
+nginx.conf
+miet-seating.service
+backup-db.sh
+
+# Documentation
+README.md
+DEPLOY.md
+SECURITY.md
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*~

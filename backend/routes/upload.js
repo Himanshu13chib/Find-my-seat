@@ -25,7 +25,14 @@ const storage = multer.diskStorage({
 const fileFilter = (req, file, cb) => {
   const allowed = ['.xlsx', '.csv'];
   const ext = path.extname(file.originalname).toLowerCase();
-  if (allowed.includes(ext)) {
+  const mimeAllowed = [
+    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    'text/csv',
+    'application/csv',
+    'text/plain'
+  ];
+  
+  if (allowed.includes(ext) && mimeAllowed.includes(file.mimetype)) {
     cb(null, true);
   } else {
     cb(new Error('Only Excel (.xlsx) and CSV files are allowed.'), false);
@@ -131,7 +138,7 @@ router.post('/', verifyToken, upload.single('file'), async (req, res) => {
 
     // Insert seating data in a transaction
     const insertSeating = db.prepare(`
-      INSERT INTO seating (exam_id, roll_number, student_name, branch, semester, room_no, floor_no, row_no, desk_no, block)
+      INSERT OR IGNORE INTO seating (exam_id, roll_number, student_name, branch, semester, room_no, floor_no, row_no, desk_no, block)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `);
 

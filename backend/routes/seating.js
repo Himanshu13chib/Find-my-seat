@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const rateLimit = require('express-rate-limit');
 const { getDb } = require('../database');
+
 const lookupLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 30,
@@ -9,6 +10,15 @@ const lookupLimiter = rateLimit({
   legacyHeaders: false,
   message: { error: 'Too many seat lookups. Try again in 15 minutes.' }
 });
+
+const examsLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 60,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Too many requests.' }
+});
+
 const publicLookupEnabled = process.env.PUBLIC_SEAT_LOOKUP_ENABLED === 'true';
 
 // Lookup seating by roll number
@@ -79,7 +89,7 @@ router.get('/lookup', lookupLimiter, (req, res) => {
 });
 
 // Get all active exams (for dropdown)
-router.get('/exams', (req, res) => {
+router.get('/exams', examsLimiter, (req, res) => {
   const db = getDb();
   const exams = db.prepare(`
     SELECT id, exam_name, exam_date, uploaded_at
