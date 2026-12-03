@@ -6,6 +6,11 @@
 node_modules
 npm-debug.log*
 
+# Environment variables and secrets
+**/.env
+**/.env.*
+!**/.env.example
+
 # Database (should be in mounted volume, not in image)
 backend/miet_seating.db
 backend/miet_seating.db-shm
